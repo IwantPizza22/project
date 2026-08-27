@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гараж №9 — детейлинг-студия</title>
+<meta name="description" content="Комплексная мойка, полировка, керамика и химчистка салона. Свой бокс, гарантия на работы, запись онлайн.">
+
+<!-- Шрифты: Oswald — крупные заголовки (плакатный, «гаражный» характер),
+     Manrope — основной текст, JetBrains Mono — цены и служебные подписи (как на технической табличке) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================================
+     ТОКЕНЫ ДИЗАЙНА
+     ========================================================================== */
+  :root{
+    /* Цвет — «гаражная» палитра: тёмный графит бокса + тёплый янтарь рабочей лампы */
+    --graphite-950:#0d0f12;   /* фон страницы */
+    --graphite-900:#15181c;   /* фон шапки/секций-контраста */
+    --graphite-800:#1e2227;   /* карточки */
+    --steel-line:#2b3038;     /* границы, разделители */
+    --amber-500:#e8a33d;      /* основной акцент: CTA, подсветка */
+    --amber-600:#c8862a;      /* hover-состояние акцента */
+    --paper-100:#f4f2ec;      /* основной текст (тёплый белый) */
+    --grey-400:#98a1ab;       /* вторичный текст */
+    --success:#5fc79e;
+
+    --font-display:'Oswald', sans-serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+
+    --container:1180px;
+    --radius:14px;
+    --transition:200ms cubic-bezier(.4,0,.2,1);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--graphite-950);
+    color:var(--paper-100);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; margin:0; padding:0; }
+
+  :focus-visible{
+    outline:2px solid var(--amber-500);
+    outline-offset:3px;
+  }
+
+  .container{
+    width:100%;
+    max-width:var(--container);
+    margin-inline:auto;
+    padding-inline:24px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber-500);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--amber-500);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    margin:0;
+    color:var(--paper-100);
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 28px;
+    border-radius:8px;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(.97); }
+
+  .btn-primary{
+    background:var(--amber-500);
+    color:#1a1300;
+  }
+  .btn-primary:hover{ background:var(--amber-600); }
+
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--steel-line);
+    color:var(--paper-100);
+  }
+  .btn-ghost:hover{ border-color:var(--amber-500); color:var(--amber-500); }
+
+  .btn-block{ width:100%; }
+
+  section{ padding:88px 0; }
+  @media (max-width:640px){ section{ padding:64px 0; } }
+
+  /* ==========================================================================
+     ШАПКА
+     ========================================================================== */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(13,15,18,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--steel-line);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding-block:16px;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-size:20px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .logo-badge{
+    font-family:var(--font-mono);
+    font-size:13px;
+    background:var(--amber-500);
+    color:#1a1300;
+    border-radius:5px;
+    padding:3px 7px;
+    font-weight:700;
+  }
+  /* ЗАМЕНИТЕ: если есть готовый логотип-картинка, используйте
+     <img src="logo.svg" alt="Гараж №9" style="height:28px;"> вместо .logo-badge/текста */
+
+  .header-nav{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    font-size:15px;
+    font-weight:500;
+  }
+  .header-nav a{ color:var(--grey-400); transition:color var(--transition); }
+  .header-nav a:hover{ color:var(--paper-100); }
+
+  .header-contacts{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .phone-link{
+    font-family:var(--font-mono);
+    font-size:15px;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .phone-link svg{ width:16px; height:16px; stroke:var(--amber-500); flex-shrink:0; }
+
+  /* Бургер-меню без JS: чекбокс-хак */
+  .nav-toggle{ display:none; }
+  .burger{
+    display:none;
+    width:40px;
+    height:40px;
+    border-radius:8px;
+    border:1px solid var(--steel-line);
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .burger svg{ width:18px; height:18px; stroke:var(--paper-100); }
+
+  @media (max-width:860px){
+    .header-nav{ display:none; }
+    .phone-link span{ display:none; } /* оставляем только иконку телефона */
+    .burger{ display:flex; }
+
+    .mobile-panel{
+      display:none;
+      flex-direction:column;
+      gap:14px;
+      padding:20px 24px 26px;
+      border-top:1px solid var(--steel-line);
+      background:var(--graphite-900);
+    }
+    .mobile-panel a{
+      font-size:15px;
+      color:var(--grey-400);
+      padding:8px 0;
+    }
+    .nav-toggle:checked ~ .mobile-panel{ display:flex; }
+  }
+
+  /* ==========================================================================
+     ГЕРОЙ (ГЛАВНЫЙ ЭКРАН)
+     ========================================================================== */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding-block:60px;
+  }
+
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    /* ЗАМЕНИТЕ на фото своего бокса/автомобиля.
+       Сейчас — заглушка с Unsplash. Рекомендуемый размер: 1920×1080+ */
+    background-image:
+      linear-gradient(180deg, rgba(13,15,18,.55) 0%, rgba(13,15,18,.86) 62%, var(--graphite-950) 100%),
+      url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1800&q=80');
+    background-size:cover;
+    background-position:center 30%;
+  }
+
+  /* Тонкие «световые полосы» — акцент вместо баннерных элементов */
+  .hero-stripes{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:repeating-linear-gradient(
+      100deg,
+      rgba(232,163,61,.05) 0px,
+      rgba(232,163,61,.05) 1px,
+      transparent 1px,
+      transparent 90px
+    );
+    pointer-events:none;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:640px;
+  }
+
+  .hero-content .eyebrow{ margin-bottom:22px; }
+
+  .hero-title{
+    font-size:clamp(40px, 6.4vw, 68px);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero-title em{
+    font-style:normal;
+    color:var(--amber-500);
+  }
+
+  .hero-sub{
+    color:var(--grey-400);
+    font-size:17px;
+    max-width:480px;
+    margin-bottom:34px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  .hero-stats{
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:40px;
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid rgba(255,255,255,.12);
+    max-width:560px;
+  }
+  .hero-stat b{
+    font-family:var(--font-mono);
+    font-size:26px;
+    display:block;
+    color:var(--paper-100);
+  }
+  .hero-stat span{
+    font-size:13px;
+    color:var(--grey-400);
+  }
+  @media (max-width:640px){
+    .hero-stats{ gap:26px; }
+  }
+
+  /* ==========================================================================
+     ПРЕИМУЩЕСТВА
+     ========================================================================== */
+  .section-head{
+    max-width:560px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,4vw,40px);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--grey-400);
+    margin-top:14px;
+    font-size:16px;
+  }
+
+  .advantages-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--steel-line);
+    border:1px solid var(--steel-line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  @media (max-width:900px){ .advantages-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .advantages-grid{ grid-template-columns:1fr; } }
+
+  .advantage-card{
+    background:var(--graphite-900);
+    padding:34px 28px;
+    transition:background var(--transition);
+  }
+  .advantage-card:hover{ background:var(--graphite-800); }
+
+  .advantage-icon{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background:rgba(232,163,61,.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+  .advantage-icon svg{ width:22px; height:22px; stroke:var(--amber-500); }
+
+  .advantage-card h3{
+    font-family:var(--font-body);
+    text-transform:none;
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .advantage-card p{
+    color:var(--grey-400);
+    font-size:14.5px;
+    margin:0;
+  }
+
+  /* ==========================================================================
+     УСЛУГИ / ПРАЙС — карточки в виде «технической таблички»
+     ========================================================================== */
+  .services{ background:var(--graphite-900); border-top:1px solid var(--steel-line); border-bottom:1px solid var(--steel-line); }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  @media (max-width:980px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .services-grid{ grid-template-columns:1fr; } }
+
+  .plate{
+    position:relative;
+    background:linear-gradient(165deg, var(--graphite-800), #191c20);
+    border:1px solid var(--steel-line);
+    border-radius:10px;
+    padding:26px 22px 24px;
+    display:flex;
+    flex-direction:column;
+    transition:transform var(--transition), border-color var(--transition);
+  }
+  .plate:hover{ transform:translateY(-4px); border-color:var(--amber-500); }
+
+  .plate::before{ /* верхняя индикаторная полоса */
+    content:"";
+    position:absolute;
+    top:0; left:18px; right:18px;
+    height:3px;
+    background:var(--amber-500);
+    border-radius:0 0 3px 3px;
+  }
+
+  /* заклёпки по углам таблички */
+  .plate .rivet{
+    position:absolute;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:#3a4048;
+  }
+  .plate .rivet.tl{ top:10px; left:10px; }
+  .plate .rivet.tr{ top:10px; right:10px; }
+  .plate .rivet.bl{ bottom:10px; left:10px; }
+  .plate .rivet.br{ bottom:10px; right:10px; }
+
+  .plate-popular{ border-color:var(--amber-500); }
+  .plate-badge{
+    position:absolute;
+    top:16px; right:16px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    background:var(--amber-500);
+    color:#1a1300;
+    padding:4px 9px;
+    border-radius:5px;
+    font-weight:600;
+  }
+
+  .plate-num{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--grey-400);
+    letter-spacing:.08em;
+    margin-top:6px;
+  }
+
+  .plate h3{
+    font-family:var(--font-body);
+    text-transform:none;
+    font-size:19px;
+    font-weight:700;
+    margin:10px 0 14px;
+    line-height:1.3;
+  }
+
+  .plate-features{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    margin-bottom:22px;
+    flex-grow:1;
+  }
+  .plate-features li{
+    font-size:13.5px;
+    color:var(--grey-400);
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+  }
+  .plate-features svg{
+    width:14px; height:14px;
+    stroke:var(--amber-500);
+    margin-top:2px;
+    flex-shrink:0;
+  }
+
+  .plate-price-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-top:16px;
+    border-top:1px dashed var(--steel-line);
+    margin-bottom:16px;
+  }
+  .plate-price{
+    font-family:var(--font-mono);
+    font-size:22px;
+    font-weight:600;
+    color:var(--paper-100);
+  }
+  .plate-price-label{
+    font-size:11px;
+    color:var(--grey-400);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  /* ==========================================================================
+     ФОРМА ЗАЯВКИ
+     ========================================================================== */
+  .order{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media (max-width:860px){ .order{ grid-template-columns:1fr; gap:40px; } }
+
+  .order-info h2{ font-size:clamp(28px,4vw,38px); margin:14px 0 16px; }
+  .order-info p{ color:var(--grey-400); max-width:420px; margin-bottom:26px; }
+
+  .order-perks{ display:flex; flex-direction:column; gap:14px; }
+  .order-perks li{
+    display:flex; gap:12px; align-items:center;
+    font-size:14.5px; color:var(--paper-100);
+  }
+  .order-perks svg{ width:18px; height:18px; stroke:var(--success); flex-shrink:0; }
+
+  .order-form{
+    background:var(--graphite-800);
+    border:1px solid var(--steel-line);
+    border-radius:var(--radius);
+    padding:34px;
+  }
+
+  .field{ margin-bottom:18px; }
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--grey-400);
+    margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%;
+    background:var(--graphite-900);
+    border:1px solid var(--steel-line);
+    border-radius:8px;
+    padding:13px 14px;
+    color:var(--paper-100);
+    font-family:var(--font-body);
+    font-size:15px;
+    transition:border-color var(--transition);
+  }
+  .field input::placeholder{ color:#5c6570; }
+  .field input:focus, .field select:focus{ border-color:var(--amber-500); outline:none; }
+
+  .form-note{
+    font-size:12px;
+    color:var(--grey-400);
+    margin-top:14px;
+    text-align:center;
+  }
+
+  .form-success{
+    display:none;
+    align-items:center;
+    gap:10px;
+    background:rgba(95,199,158,.12);
+    border:1px solid var(--success);
+    color:var(--success);
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:18px;
+  }
+  .form-success svg{ width:18px; height:18px; stroke:var(--success); flex-shrink:0; }
+  .order-form.is-sent .form-success{ display:flex; }
+  .order-form.is-sent .field-group{ display:none; }
+
+  /* ==========================================================================
+     ФУТЕР
+     ========================================================================== */
+  .site-footer{
+    background:var(--graphite-900);
+    border-top:1px solid var(--steel-line);
+    padding-top:64px;
+  }
+
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:44px;
+  }
+  @media (max-width:760px){
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:480px){
+    .footer-grid{ grid-template-columns:1fr; }
+  }
+
+  .footer-brand p{
+    color:var(--grey-400);
+    font-size:14px;
+    margin-top:14px;
+    max-width:260px;
+  }
+
+  .footer-social{
+    display:flex; gap:10px; margin-top:20px;
+  }
+  .footer-social a{
+    width:36px; height:36px;
+    border:1px solid var(--steel-line);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color var(--transition), color var(--transition);
+  }
+  .footer-social a:hover{ border-color:var(--amber-500); color:var(--amber-500); }
+  .footer-social svg{ width:16px; height:16px; stroke:currentColor; }
+
+  .footer-col h4{
+    font-family:var(--font-body);
+    text-transform:none;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:16px;
+    color:var(--paper-100);
+  }
+  .footer-col ul{ display:flex; flex-direction:column; gap:11px; }
+  .footer-col a, .footer-col span{
+    color:var(--grey-400);
+    font-size:14px;
+    transition:color var(--transition);
+  }
+  .footer-col a:hover{ color:var(--amber-500); }
+
+  .footer-bottom{
+    border-top:1px solid var(--steel-line);
+    padding-block:22px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:13px;
+    color:var(--grey-400);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     ШАПКА
+     ========================================================================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-badge">№9</span>
+      Гараж №9
+    </a>
+
+    <nav class="header-nav">
+      <a href="#advantages">Преимущества</a>
+      <a href="#services">Услуги</a>
+      <a href="#order">Заявка</a>
+    </nav>
+
+    <div class="header-contacts">
+      <a href="tel:+79991234567" class="phone-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+7 (999) 123-45-67</span>
+      </a>
+      <a href="#order" class="btn btn-primary">Заказать звонок</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="burger" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </label>
+    </div>
+  </div>
+
+  <div class="mobile-panel">
+    <a href="#advantages">Преимущества</a>
+    <a href="#services">Услуги</a>
+    <a href="#order">Заявка</a>
+    <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ==========================================================================
+       ГЛАВНЫЙ ЭКРАН
+       ========================================================================== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripes"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">Гараж №9 · Детейлинг с 2016</span>
+        <h1 class="hero-title">Вернём кузову <em>заводской блеск</em></h1>
+        <p class="hero-sub">
+          Комплексная мойка, полировка и керамическая защита в собственном боксе.
+          Смотрим машину на подъёмнике, а не «на глаз» — и фиксируем результат в акте приёма-передачи.
+        </p>
+        <div class="hero-actions">
+          <a href="#order" class="btn btn-primary">Оставить заявку</a>
+          <a href="#services" class="btn btn-ghost">Смотреть услуги</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><b>9 лет</b><span>на рынке детейлинга</span></div>
+          <div class="hero-stat"><b>2 400+</b><span>обработанных авто</span></div>
+          <div class="hero-stat"><b>24 мес</b><span>гарантия на керамику</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ПРЕИМУЩЕСТВА
+       ========================================================================== -->
+  <section id="advantages">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Почему мы</span>
+        <h2>Работаем как техцентр, а не как мойка у дома</h2>
+      </div>
+
+      <div class="advantages-grid">
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h3>9 лет практики</h3>
+          <p>От городских хэтчбеков до классики — знаем особенности лакокрасочных покрытий разных марок и годов.</p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l6.8 2.2L12 20l8.2-14z"/></svg>
+          </div>
+          <h3>Сертифицированная химия</h3>
+          <p>Работаем на составах Koch Chemie, Gyeon и CarPro — не экономим на материалах, которые касаются кузова.</p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg>
+          </div>
+          <h3>Гарантия на работы</h3>
+          <p>Фиксируем состояние авто в акте до и после. На керамические покрытия — гарантия до 24 месяцев.</p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.5a1 1 0 0 0-1 .74L3 16h2m9 0a2 2 0 1 1-4 0m4 0a2 2 0 1 0 4 0m-4 0H7"/></svg>
+          </div>
+          <h3>Свой бокс с подъёмником</h3>
+          <p>Осматриваем машину снизу и в арках — там, где обычная мойка просто не смотрит.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       УСЛУГИ / ПРАЙС-ЛИСТ
+       ========================================================================== -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Прайс-лист</span>
+        <h2>Услуги и цены</h2>
+        <p>Итоговая стоимость зависит от размера и состояния кузова — точную сумму назовём на диагностике.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Услуга 01 -->
+        <article class="plate">
+          <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+          <span class="plate-num">Услуга · 01</span>
+          <h3>Комплексная мойка + химчистка салона</h3>
+          <ul class="plate-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Мойка кузова и дисков</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Чернение резины</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Пылесос + обработка салона</li>
+          </ul>
+          <div class="plate-price-row">
+            <span class="plate-price">3 900 ₽</span>
+            <span class="plate-price-label">от</span>
+          </div>
+          <button class="btn btn-ghost btn-block js-pick-service" data-service="Комплексная мойка + химчистка салона">Выбрать</button>
+        </article>
+
+        <!-- Услуга 02 — популярная -->
+        <article class="plate plate-popular">
+          <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+          <span class="plate-badge">Популярно</span>
+          <span class="plate-num">Услуга · 02</span>
+          <h3>Полировка кузова</h3>
+          <ul class="plate-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Мойка и обезжиривание</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Устранение паутинки и мелких царапин</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Защитный воск в подарок</li>
+          </ul>
+          <div class="plate-price-row">
+            <span class="plate-price">12 500 ₽</span>
+            <span class="plate-price-label">от</span>
+          </div>
+          <button class="btn btn-primary btn-block js-pick-service" data-service="Полировка кузова">Выбрать</button>
+        </article>
+
+        <!-- Услуга 03 -->
+        <article class="plate">
+          <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+          <span class="plate-num">Услуга · 03</span>
+          <h3>Керамическое покрытие 9H</h3>
+          <ul class="plate-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Глубокая полировка перед нанесением</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Защита фар и пластиковых элементов</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Гарантия 24 месяца</li>
+          </ul>
+          <div class="plate-price-row">
+            <span class="plate-price">24 900 ₽</span>
+            <span class="plate-price-label">от</span>
+          </div>
+          <button class="btn btn-ghost btn-block js-pick-service" data-service="Керамическое покрытие 9H">Выбрать</button>
+        </article>
+
+        <!-- Услуга 04 -->
+        <article class="plate">
+          <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+          <span class="plate-num">Услуга · 04</span>
+          <h3>Химчистка салона</h3>
+          <ul class="plate-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Экстракторная стирка тканей</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Обработка кожи и алькантары</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Антибактериальная обработка</li>
+          </ul>
+          <div class="plate-price-row">
+            <span class="plate-price">7 500 ₽</span>
+            <span class="plate-price-label">от</span>
+          </div>
+          <button class="btn btn-ghost btn-block js-pick-service" data-service="Химчистка салона">Выбрать</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ФОРМА ЗАЯВКИ
+       ========================================================================== -->
+  <section id="order">
+    <div class="container order">
+      <div class="order-info">
+        <span class="eyebrow">Запись</span>
+        <h2>Запишитесь на диагностику</h2>
+        <p>Оставьте имя и телефон — перезвоним в течение 15 минут, уточним детали и подберём подходящую услугу.</p>
+
+        <ul class="order-perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Бесплатная диагностика кузова</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Точная смета до начала работ</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Можно оставить авто на день</li>
+        </ul>
+      </div>
+
+      <!-- ЗАМЕНИТЕ атрибут action на адрес вашего обработчика формы
+           (например, Formspree, собственный backend или CRM-вебхук).
+           Сейчас отправка эмулируется через JS в конце страницы. -->
+      <form class="order-form" id="orderForm" action="#" method="post">
+        <div class="form-success">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Заявка отправлена. Мы перезвоним в ближайшее время.
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Иван" required>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <label for="service">Интересующая услуга</label>
+            <select id="service" name="service">
+              <option value="">Не важно / уточню по звонку</option>
+              <option>Комплексная мойка + химчистка салона</option>
+              <option>Полировка кузова</option>
+              <option>Керамическое покрытие 9H</option>
+              <option>Химчистка салона</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+        </div>
+
+        <p class="form-note">Нажимая на кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     ФУТЕР
+     ========================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-badge">№9</span> Гараж №9</a>
+        <p>Детейлинг-студия полного цикла: мойка, полировка, керамика и химчистка салона.</p>
+        <div class="footer-social">
+          <!-- ЗАМЕНИТЕ href="#" на реальные ссылки на соцсети/мессенджеры -->
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Мойка и химчистка</a></li>
+          <li><a href="#services">Полировка кузова</a></li>
+          <li><a href="#services">Керамика</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#advantages">Преимущества</a></li>
+          <li><a href="#order">Записаться</a></li>
+          <li><span>Гарантии на работы</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+          <li><span>г. Москва, ул. Промышленная, 9</span></li>
+          <li><span>Ежедневно, 9:00–21:00</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span id="footerYear">© 2026 Гараж №9. Все права защищены.</span>
+      <span>Разработано для демонстрации · шаблон лендинга</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Год в футере — не влияет на другие блоки
+  document.getElementById('footerYear').textContent =
+    '© ' + new Date().getFullYear() + ' Гараж №9. Все права защищены.';
+
+  // Клик по «Выбрать» в карточке услуги: подставляет услугу в форму и скроллит к ней
+  document.querySelectorAll('.js-pick-service').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var select = document.getElementById('service');
+      if (select) select.value = this.dataset.service;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Эмуляция отправки формы. ЗАМЕНИТЕ этот блок на реальный fetch()
+  // к вашему backend/CRM, либо уберите preventDefault(), если используете
+  // сервис вроде Formspree через атрибут action формы.
+  var form = document.getElementById('orderForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    // Здесь можно, например:
+    // fetch(form.action, { method: 'POST', body: new FormData(form) })
+    form.classList.add('is-sent');
+  });
+</script>
+</body>
+</html>
